@@ -1,0 +1,276 @@
+/* --- Variables de Diseño y Paleta --- */
+:root {
+    --azul-oscuro: #0f2c59;
+    --azul-brillante: #1d4ed8;
+    --rojo: #dc2626;
+    --rojo-hover: #b91c1c;
+    --blanco: #ffffff;
+    --gris-claro: #f8fafc;
+    --gris-texto: #475569;
+    --fuente-principal: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* --- Estilos Generales --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--fuente-principal);
+    background-color: var(--blanco);
+    color: var(--azul-oscuro);
+    line-height: 1.6;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* --- Encabezado --- */
+.main-header {
+    background-color: var(--azul-oscuro);
+    color: var(--blanco);
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.logo i {
+    color: var(--rojo);
+}
+
+.main-nav ul {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+.main-nav a {
+    color: var(--blanco);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.main-nav a:hover {
+    color: var(--rojo);
+}
+
+/* --- Sección Héroe (Hero) --- */
+.hero {
+    background: linear-gradient(135deg, var(--azul-oscuro) 60%, var(--azul-brillante));
+    color: var(--blanco);
+    padding: 5rem 0;
+    text-align: center;
+}
+
+.hero-content h1 {
+    font-size: 2.8rem;
+    margin-bottom: 1rem;
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    opacity: 0.9;
+}
+
+/* --- Botones --- */
+.btn {
+    display: inline-block;
+    padding: 0.75rem 2rem;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+.btn-primary {
+    background-color: var(--rojo);
+    color: var(--blanco);
+}
+
+.btn-primary:hover {
+    background-color: var(--rojo-hover);
+}
+
+/* --- Apartados / Tarjetas (Grid) --- */
+.modules {
+    padding: 4rem 0;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 3rem;
+    position: relative;
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 4px;
+    background-color: var(--rojo);
+    margin: 0.5rem auto 0;
+    border-radius: 2px;
+}
+
+.grid-modules {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.card {
+    background-color: var(--gris-claro);
+    border-left: 5px solid var(--azul-brillante);
+    padding: 2.5rem 2rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Resaltamos la tarjeta central (Clientes) con borde rojo por diseño */
+#clientes.card {
+    border-left-color: var(--rojo);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+}
+
+.card-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.icon-blue { color: var(--azul-brillante); }
+.icon-red { color: var(--rojo); }
+
+.card h3 {
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
+}
+
+.card p {
+    color: var(--gris-texto);
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+}
+
+.card-link {
+    color: var(--azul-brillante);
+    text-decoration: none;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: color 0.2s;
+}
+
+#clientes .card-link {
+    color: var(--rojo);
+}
+
+.card-link:hover {
+    text-decoration: underline;
+}
+
+/* --- Pie de Página --- */
+.main-footer {
+    background-color: var(--azul-oscuro);
+    color: var(--blanco);
+    text-align: center;
+    padding: 1.5rem 0;
+    margin-top: 4rem;
+    font-size: 0.9rem;
+}
+
+/* --- Adaptabilidad (Responsive) --- */
+@media (max-width: 768px) {
+    .header-container {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .hero-content h1 {
+        font-size: 2rem;
+    }
+}
+
+/* ==========================================================================
+   ENCABEZADO Y AJUSTE DE LOGO
+   ========================================================================== */
+.main-header {
+    background-color: var(--azul-oscuro);
+    color: var(--blanco);
+    padding: 0.5rem 0; /* Reducimos un poco el padding vertical para balancear el logo */
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Contenedor del logo */
+.logo {
+    display: flex;
+    align-items: center;
+}
+
+/* Control estricto del tamaño de la imagen del logo en la barra superior */
+.logo-img {
+    height: 55px;        /* Altura ideal para que no se vea ni muy gigante ni muy pequeña */
+    width: auto;         /* Mantiene la proporción original de la imagen */
+    object-fit: contain; /* Evita que la imagen se estire o distorsione */
+    border-radius: 4px;  /* Suaviza levemente las esquinas si es necesario */
+}
+
+/* ==========================================================================
+   DIMENSIONES OPTIMIZADAS PARA EL LOGO (Formato Horizontal)
+   ========================================================================== */
+.logo-img {
+    height: 65px;          /* Aumentamos un poco la altura para mejorar la legibilidad */
+    width: 140px;          /* Forzamos un ancho horizontal para encuadrar el centro */
+    object-fit: cover;     /* Actúa como una ventana: expande el contenido central sin deformarlo */
+    object-position: center 53%; /* Enfoca con precisión milimétrica la moto, las letras y el banner rojo */
+    border-radius: 6px;    /* Suaviza los bordes del recuadro */
+    background-color: var(--blanco); /* Crea un fondo blanco limpio detrás del logo recortado */
+    padding: 2px;          /* Le da un pequeño margen interno para que respire el diseño */
+    transition: transform 0.3s ease;
+}
+
+/* Efecto visual sutil al pasar el mouse por encima */
+.logo-img:hover {
+    transform: scale(1.04);
+}

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Te lo llevo - Gestión de Empleados</title>
+    <link rel="stylesheet" href="style4.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fa-solid fa-box-open"></i> Te lo llevo
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html">Pedidos</a></li>
+                    <li><a href="clientes.html">Clientes</a></li>
+                    <li><a href="#modulo-empleados" class="active">Empleados</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container section-container" id="modulo-empleados">
+        
+        <section class="form-section">
+            <h2 id="form-titulo-empleado"><i class="fa-solid fa-user-tie"></i> Registrar Empleado</h2>
+            <form id="form-empleado">
+                <input type="hidden" id="edit-index-empleado" value="-1">
+
+                <div class="form-group">
+                    <label for="nombre-empleado">Nombre:</label>
+                    <input type="text" id="nombre-empleado" placeholder="Ej. Carlos" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="apellido-empleado">Apellido:</label>
+                    <input type="text" id="apellido-empleado" placeholder="Ej. Martínez" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="cedula-empleado">Cédula:</label>
+                    <input type="text" id="cedula-empleado" placeholder="001-0000000-0" required>
+                </div>
+
+                <button type="submit" id="btn-submit-empleado" class="btn btn-submit">
+                    <i class="fa-solid fa-floppy-disk"></i> <span id="text-submit-empleado">Guardar Empleado</span>
+                </button>
+                <button type="button" id="btn-cancelar-empleado" class="btn btn-cancelar" style="display: none;">
+                    Cancelar Edición
+                </button>
+            </form>
+        </section>
+
+        <section class="table-section">
+            <div class="table-header-tools">
+                <h2><i class="fa-solid fa-id-card"></i> Nómina de Empleados</h2>
+                <div class="actions-wrapper">
+                    <div class="search-box">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="filtro-empleado" placeholder="Buscar por ID, Nombre o Cédula...">
+                    </div>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table class="data-table" id="tabla-empleados">
+                    <thead>
+                        <tr>
+                            <th>ID Empleado</th>
+                            <th>Nombre</th>
+                            <th>Apellido</th>
+                            <th>Cédula</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <p>&copy; 2026 Te lo llevo. Sistema Interno de Operaciones.</p>
+        </div>
+    </footer>
+
+    <script src="empleados.js"></script>
+</body>
+</html>
